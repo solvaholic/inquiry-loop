@@ -28,7 +28,14 @@ Observed candidate intents:
 This list isn't fixed and grows with each new intent the operator names. Runs 003 and 004 each added one. Don't lock the picker.
 
 ### Initial role still matters [medium]
-Marking the seed as Claim vs. Evidence vs. Assumption vs. **Question** changed the question shape in runs 001 (Claim) and 003-004 (Question). Question-as-role pulls hard toward *Probe the terms* and *Test-the-assumption* - the loop wants to interrogate the seed before answering it. Engine-notes open question #1 from earlier is partly answered: **role matters at least as much as intent for shaping divergence**, and Question vs. Claim is a stronger contrast than originally guessed. Evidence and Assumption roles still untested.
+Marking the seed as Claim vs. Evidence vs. Assumption vs. **Question** changed the question shape across runs. Tested so far:
+
+- **Claim** (run 001): pulled toward *Follows-from* and *Competing claims*.
+- **Question** (runs 003-004): pulled hard toward *Probe-the-terms* and *Test-the-assumption*; the loop wanted to interrogate the seed before answering it.
+- **Assumption** (run 005): modest effect on the *shape* of divergence (Probe-the-terms swelled mildly; a new *Decision-stakes* category appeared). **Larger effect on the locus of analytical work** - see "Prune-as-analytical-center" below.
+- **Evidence**: still untested.
+
+Engine-notes' earlier open question is partly answered: role matters, but **for Assumption-role runs with an experienced operator, the role's biggest effect is on where the work happens (the prune), not on which question categories swell**. Whether that holds for Assumption-role runs with a *less-familiar* operator is the next thing to test.
 
 ### Definitional vs. empirical vs. normative claims behave differently [high]
 Run 001 (definitional) leaned on *follows-from* and *competing claims*. Run 002 (empirical) leaned on *conditions / boundaries* and *evidence questions*. Runs 003-004 (normative / design "how might we") leaned on *Probe the terms* and *Test-the-assumption*, and motivated new categories (*Stakeholder probes*, *Hopes & fears probes*, *Power probes*).
@@ -64,11 +71,19 @@ Pruning afterward feels wasteful and may not be enough - low-quality questions s
 ### Operator prune surfaces dependency structure [medium]
 Run 003 produced prune notes like "(7) scales with (1)" and "(11) scales with (1), (7), (10)" - a dependency graph emerging from the prune. Run 004 produced a different pattern: questions deferred *to a future round* because they depend on outputs of *this* round (Q20-22 in 004).
 
-Two distinct patterns to keep separate:
+Three distinct patterns to keep separate:
 - **Intra-round dependency** (run 003): questions in the same round that scale with answers to other questions in the same round.
 - **Inter-round dependency** (run 004): questions that can only be productively answered after a different round produces its outputs.
+- **Prune-as-answer-generation** (run 005): the operator dispatches questions inline by answering them with constraints during the prune, rather than scheduling them for the answer pass. See the related observation below.
 
-The template should prompt for both. The engine should *ask* for dependency notes rather than hope for them.
+The template should prompt for all three. The engine should *ask* for dependency notes rather than hope for them.
+
+### Prune can be the analytical center of the loop [medium]
+Run 005 (role=Assumption, intent=Decision-oriented, experienced operator) shifted the locus of analytical work from the answer pass to the prune itself. Operator prune notes on (5), (6), (11), (15), (16), (22), (23), (24), (25), and an unnumbered paragraph supplied the substantive constraints; the answer pass synthesized those constraints more than it generated independent content.
+
+**Why this matters:** in runs 001-004 the prune was primarily a *filter* on questions and a surface for *dependency notes*. Run 005 showed the prune can also be where the *substantive analytical work* happens - particularly when (a) role=Assumption, which invites the operator to discharge self-checks they already know answers to, and (b) the operator has direct expertise in the domain.
+
+**Open caveat:** would the prune still carry the work when the operator is *less* familiar with the assumption (or holds it less firmly)? An adjacent run on an unfamiliar Assumption seed would test whether prune-as-analytical-center is a *role* effect or an *operator-expertise* effect. Until that's tested, treat this observation as conditional on operator expertise.
 
 ### Prune-time questions are themselves findings [medium]
 Run 003's operator question "Can a net-bad output be a solution?" was added during the prune and did real work in the answer pass (A1's "net-good by definition" constraint). Run 004's bad-actor correction worked the same way. These are not the same shape as starred/struck questions; they constrain answers from outside the question set. Worth a dedicated slot in the template.
@@ -101,6 +116,7 @@ Edges that have appeared in answers-talking-to-answers, across runs:
 - *partially-supports* (this answer gives partial warrant to that one without settling it)
 - *reframes* (this answer changes the *meaning* of a node, not just its truth value)
 - *symmetrizes* [medium] - two answers describe the same move applied to opposite sides of a ledger and jointly recast the problem as two-sided. Run 003 (benefit-side ↔ cost-side consent); run 004 (hopes-mirror-fears across the stakeholder map). Two appearances on different cast shapes; promoted from candidate.
+- *operationalizes* [candidate, watch-flagged] - one answer names *what to monitor* to know whether another answer's criterion has been crossed. Run 005, twice in one cluster: A15 → A28 (preconditions operationalize the "warranted-enough" threshold); A28 → A29 (sub-checks operationalize the comparison set). Two instances in one cluster is suggestive but not strong; flagging for active observation, not passive waiting. The distinguishing feature is *converting a criterion into something monitorable*, which is different in kind from the meaning-change edges above.
 
 These are **candidate vocabulary, not a fixed schema**. Future runs are welcome to add or rename. Resist locking this down until at least one run produces edges that don't fit any of these.
 
@@ -128,7 +144,9 @@ Run 002 surfaced an applicative intent that wasn't in the original four-way spli
 **Design implication:** the engine should learn to *recognize and offer* these gateway intents at convergence, not just diverge further on the original claim. The gateways are often the bridge between "evaluate this thing" and "do something with it" - which is exactly the seam where inquiry-loop should hand off to other tools rather than try to own the next step.
 
 ### "Verdict" is sometimes the right output, sometimes not [high]
-For an evaluative intent, a verdict-with-confidence is appropriate (run 002). For an interpretive intent, the output is a meaning-map (run 001). For a synthetic intent, an axis map (run 003). For a stakeholder-map intent, a tabular atlas (run 004). Four runs, four different output shapes. Upgraded from [medium]: output shape really does follow intent.
+For an evaluative intent, a verdict-with-confidence is appropriate (run 002). For an interpretive intent, the output is a meaning-map (run 001). For a synthetic intent, an axis map (run 003). For a stakeholder-map intent, a tabular atlas (run 004). For a decision-oriented intent on an Assumption, a **confidence-and-risk assessment with precondition-monitoring tripwires** (run 005). Five runs, five distinct output shapes. Output shape really does follow intent.
+
+The run-005 shape is particularly worth naming: the *confirm/disconfirm channel is the preconditions*, not the outputs of the assumption's action. Where attribution is impossible (complex systems, no single-factor causation), output-based evaluation corrodes the posture without producing reliable signal; precondition-based monitoring is the honest alternative. This may generalize to other Decision-oriented runs on Assumption seeds.
 
 ### Output *medium* may also follow intent [candidate]
 Runs 001/002/003 produced prose-dominant outputs. Run 004 wanted tables - the cast × hopes × fears × power structure was genuinely matrix-shaped. One run is too few to be sure, but the lesson is to **let the answer pass pick its medium**, not just its shape.
@@ -156,11 +174,12 @@ Run 004 produced a strong, actionable claim (trust-mediators are the lever stake
 
 ---
 
-## Open questions for runs 005+
+## Open questions for runs 006+
 
-- Does varying the initial role to *Evidence* or *Assumption* (still untested) reshape divergence as much as Claim and Question did?
-- Does the quality-gate-at-intake idea work, or does it suppress useful surprising questions? Run 003's implicit attempt didn't move the prune ratio.
-- Do the meta-edges generalize beyond the six current candidates? *Symmetrizes* survived two runs; the others have one each from runs 001/002 and want a second observation.
+- Does varying the initial role to *Evidence* (still untested) reshape divergence in another distinct way?
+- Does prune-as-analytical-center hold for **Assumption-role runs with an operator who is *less* familiar with the assumption**? If yes, it's a role effect. If no, it's an operator-expertise effect. This is the most consequential untested question right now.
+- Does the quality-gate-at-intake idea work, or does it suppress useful surprising questions? Runs 003 and 005 each tried it implicitly; neither moved the prune ratio decisively.
+- Do the meta-edges generalize beyond the seven current candidates? *Symmetrizes* survived two runs; *operationalizes* has one run with two in-cluster instances and is watch-flagged.
 - Can the engine *detect* the gateway-intent moment in-run, or does it only show up in retrospect?
-- What does "fullness" actually feel like in practice? Four runs in, we've never reached it.
+- What does "fullness" actually feel like in practice? Five runs in, we've never reached it.
 - Is *output medium follows intent* real, or did stakeholder-map happen to be tabular for unrelated reasons?

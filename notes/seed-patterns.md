@@ -48,6 +48,20 @@ Patterns are descriptive, not prescriptive. If a seed doesn't fit any of these, 
 - **Demonstrated by:** [004-genai-stakeholder-map](../runs/004-genai-stakeholder-map.md).
 - **Notes:** This run wanted *tables*, not prose - output medium followed intent. Bad-actor stakeholders belong in the map even when they're excluded from the *legitimate-solution* cast; the stakeholder map is usually wider than the solution map. Constraints from the prior run don't auto-transfer; verify scope before re-applying.
 
+### P7. Working assumption, role=Assumption, intent=Decision-oriented
+- **Shape:** A working assumption the operator is acting on (or seeing others act on), and wants to decide whether to keep acting on. Role=Assumption. Intent=Decision-oriented.
+- **Produces:** A confidence-and-risk assessment of the assumption, with **precondition-based monitoring tripwires** rather than output-based evaluation. The verdict is operational ("warranted while these preconditions hold; switch posture when a tripwire flips"), not epistemic.
+- **Prerequisites:** None for the run itself. **Operator familiarity with the assumption matters** - see Variant note below.
+- **Opens:** *Diagnostic / monitoring* (design concrete tripwires for the specific context); *Applicative* (act on the verdict); empirical sweep on the relevant literature (treat as leads); concrete-example follow-on (run the framework on a real episode the operator has lived through).
+- **Demonstrated by:** [005-indirect-change-via-leverage](../runs/005-indirect-change-via-leverage.md).
+- **Notes:** Where attribution is impossible (complex systems, no single-factor causation), output-based evaluation can't produce reliable signal; preconditions are the honest channel. Watch for two failure modes: (a) drift to P3-style axis-map because the seed has loaded terms, (b) drift to P2-style verdict because Decision-oriented sounds like Evaluative. Both would be findings.
+
+### P7-variant (open). Same shape, *less-familiar* operator
+- **Shape:** Same as P7, but the operator is *not* deeply familiar with the assumption (e.g., they're testing an assumption they're considering adopting, or one they encounter in others' work).
+- **Predicted to produce:** Similar output shape, but with substantially more work in the answer pass and less in the prune. The prune-as-analytical-center pattern from run 005 may not transfer; the operator can't dispatch self-checks inline if they don't already know the answers.
+- **Why this matters:** distinguishes whether P7's strengths are a *role effect* (Assumption + Decision-oriented mechanically produces a useful shape) or an *operator-expertise effect* (an experienced operator on familiar territory produces the shape; the role/intent just makes it convenient). The answer changes how much P7 generalizes.
+- **Possible test:** pick an assumption you've seen but don't hold (or hold weakly), and run P7 on it.
+
 ---
 
 ## Meta-patterns (about sequences, not single runs)
@@ -75,15 +89,22 @@ These are inferred from current engine-notes; treat as hypotheses.
 - **Predicted to produce:** A short list of actionable factors with provenance back to the evaluation run.
 - **Possible test:** continue [002](../runs/002-sleep-and-exam-scores.md) with intent=Applicative. Tests whether continued seeds with intent pivot work as well as fresh ones.
 
-### P7 (predicted). Operational seed, role=Assumption, intent=Decision-oriented
-- **Shape:** A working assumption a team is making about its own operations ("we can ship this without a UX review", "users will adopt this if we onboard them well"). Role=Assumption (untested in any run so far).
-- **Predicted to produce:** A confidence-and-risk assessment with a sketch of how to confirm or disconfirm.
-- **Possible test:** pick a real assumption from your own work. Tests engine-notes' claim that role matters as much as intent.
-
 ### P8 (predicted). Tightly-scoped seed, any intent, run-to-fullness
 - **Shape:** A seed small enough that 1-2 answer rounds should saturate the graph.
 - **Predicted to produce:** an opportunity to observe what "fullness" actually feels like (structural fullness + interpretive stability, per engine-notes).
 - **Possible test:** pick something small and concrete - "should I bring an umbrella tomorrow?" or "is this commit message good?" - and run until the loop says it's done.
+
+---
+
+## Starter categories by intent
+
+These are *starter* categories for the divergence step. The run is welcome to invent more or skip any.
+
+- **Decision-oriented:** *Test-the-assumption*, *Conditions / boundaries*, *Evidence*, and **Decision-stakes probes** - questions about (a) cost of being wrong in each direction, (b) the threshold for "warranted enough," (c) the comparison set the assumption is being chosen against. Coined in run 005.
+- **Stakeholder-map:** *Stakeholder probes*, *Hopes & fears probes*, *Power probes*. Coined across runs 003-004.
+- **Synthetic / axis-mapping:** *Probe the terms*, *Test-the-assumption*, *Conditions / boundaries*, *Competing claims*.
+- **Evaluative:** *Probe the terms*, *Evidence questions*, *Conditions / boundaries*, *Test-the-assumption*.
+- **Interpretive:** *Probe the terms*, *Follows-from*, *Competing claims*, *Generative*.
 
 ---
 
