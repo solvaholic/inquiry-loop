@@ -6,7 +6,7 @@
 
 ## Seed
 - **Statement:** <the claim, statement, question, or topic>
-- **Initial role:** Claim | Evidence | Assumption (pick one; note if ambiguous)
+- **Initial role:** Claim | Evidence | Assumption | Question (pick one; note if ambiguous)
 - **Intent:** <required - see candidates below>
 - **Why this seed:** <optional, but useful for later cross-run synthesis>
 
@@ -17,6 +17,8 @@
 - *Decision-oriented* - decide whether to act on the claim
 - *Evaluative* - evaluate the claim as a piece of research
 - *Applicative* - learn what else co-varies that's actionable for the operator
+- *Synthetic* - map and synthesize relevant observations, assumptions, and questions (coined in run 003)
+- *Stakeholder-map* - identify stakeholder groups, hopes/fears, and power types (coined in run 004)
 - *Other:* <name it; add a one-line description so future runs can use it too>
 
 ## Pre-flight notes (from engine)
@@ -73,12 +75,15 @@ Cluster of 3-5 questions chosen *because they share an intent*, not because they
 ## Interactions between answers
 The thing to watch for: how does each answer *reframe, deflate, support, contextualize, or change the meaning of* the other answers? Free-form. Don't force the language below if a different relationship is the right one.
 
-Reference vocabulary (candidate only, not exhaustive):
+Reference vocabulary (candidate or stronger, not exhaustive):
 - *contextualizes* - reframes what another answer is about
 - *makes-central* - turns a side-issue into the main concern
 - *deflates* - reduces the weight of another answer
 - *partially-supports* - gives partial warrant without settling
 - *reframes* - changes the meaning of a node, not just its truth value
+- *symmetrizes* [medium] - same move applied to opposite sides of a ledger, jointly recasting the problem as two-sided
+- *operationalizes* [medium] - converts a criterion in one answer into something monitorable or actionable
+- *constrains-the-decidability* [candidate] - changes whether another answer can be decided at all without further slot-filling
 
 If a new edge type shows up here, name it and add it to `notes/engine-notes.md` after the run.
 
@@ -87,8 +92,11 @@ Match the output shape to the intent:
 - *Evaluative* → verdict with confidence level
 - *Adversarial* → strongest counter-argument with the seams visible
 - *Interpretive* → map of what the claim could mean and which reading the operator favors
-- *Decision-oriented* → recommendation with the deciding factors
+- *Decision-oriented* (Assumption seed, familiar operator) → confidence-and-risk with **precondition-monitoring tripwires** (run 005)
+- *Decision-oriented* (Assumption seed, less-familiar operator) → **decidability-reframe + verdict-with-conditions** (run 006)
 - *Applicative* → list of actionable factors with provenance
+- *Synthetic* → axis map (run 003)
+- *Stakeholder-map* → tabular atlas - cast list, hopes/fears, power tables (run 004)
 - *Other* → say what shape fits
 
 State **confidence** explicitly (low / moderate / high) and what would change it.
