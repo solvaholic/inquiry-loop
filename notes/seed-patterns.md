@@ -48,19 +48,24 @@ Patterns are descriptive, not prescriptive. If a seed doesn't fit any of these, 
 - **Demonstrated by:** [004-genai-stakeholder-map](../runs/004-genai-stakeholder-map.md).
 - **Notes:** This run wanted *tables*, not prose - output medium followed intent. Bad-actor stakeholders belong in the map even when they're excluded from the *legitimate-solution* cast; the stakeholder map is usually wider than the solution map. Constraints from the prior run don't auto-transfer; verify scope before re-applying.
 
-### P7. Working assumption, role=Assumption, intent=Decision-oriented
-- **Shape:** A working assumption the operator is acting on (or seeing others act on), and wants to decide whether to keep acting on. Role=Assumption. Intent=Decision-oriented.
-- **Produces:** A confidence-and-risk assessment of the assumption, with **precondition-based monitoring tripwires** rather than output-based evaluation. The verdict is operational ("warranted while these preconditions hold; switch posture when a tripwire flips"), not epistemic.
-- **Prerequisites:** None for the run itself. **Operator familiarity with the assumption matters** - see Variant note below.
+### P7. Working assumption, role=Assumption, intent=Decision-oriented, **experienced operator**
+- **Shape:** A working assumption the operator is acting on (or seeing others act on), and wants to decide whether to keep acting on. Role=Assumption. Intent=Decision-oriented. **Operator is familiar with the assumption** - has lived experience or strong domain expertise to draw on.
+- **Produces:** A confidence-and-risk assessment of the assumption, with **precondition-based monitoring tripwires** rather than output-based evaluation. The verdict is operational ("warranted while these preconditions hold; switch posture when a tripwire flips"), not epistemic. **The prune carries substantial analytical work** (prune-as-answer-generation): the operator dispatches self-checks inline with constraint-style notes, and the answer pass synthesizes those constraints.
+- **Prerequisites:** None for the run itself. **Operator familiarity is the determinant variable** - if the operator does not hold the assumption strongly, use P7' instead.
 - **Opens:** *Diagnostic / monitoring* (design concrete tripwires for the specific context); *Applicative* (act on the verdict); empirical sweep on the relevant literature (treat as leads); concrete-example follow-on (run the framework on a real episode the operator has lived through).
 - **Demonstrated by:** [005-indirect-change-via-leverage](../runs/005-indirect-change-via-leverage.md).
 - **Notes:** Where attribution is impossible (complex systems, no single-factor causation), output-based evaluation can't produce reliable signal; preconditions are the honest channel. Watch for two failure modes: (a) drift to P3-style axis-map because the seed has loaded terms, (b) drift to P2-style verdict because Decision-oriented sounds like Evaluative. Both would be findings.
 
-### P7-variant (open). Same shape, *less-familiar* operator
-- **Shape:** Same as P7, but the operator is *not* deeply familiar with the assumption (e.g., they're testing an assumption they're considering adopting, or one they encounter in others' work).
-- **Predicted to produce:** Similar output shape, but with substantially more work in the answer pass and less in the prune. The prune-as-analytical-center pattern from run 005 may not transfer; the operator can't dispatch self-checks inline if they don't already know the answers.
-- **Why this matters:** distinguishes whether P7's strengths are a *role effect* (Assumption + Decision-oriented mechanically produces a useful shape) or an *operator-expertise effect* (an experienced operator on familiar territory produces the shape; the role/intent just makes it convenient). The answer changes how much P7 generalizes.
-- **Possible test:** pick an assumption you've seen but don't hold (or hold weakly), and run P7 on it.
+### P7'. Same shape, **less-familiar operator**
+- **Shape:** Same as P7 - role=Assumption, intent=Decision-oriented - but the operator is *not* deeply familiar with the assumption (they're testing one they're considering adopting, or one they encounter in others' work, or one they hold weakly).
+- **Produces:** A **decidability-reframe followed by a verdict-with-conditions**. The seed often turns out to be malformed as stated (commensurability assumed but not warranted; binary that's really N-ary; comparison set under-named), and the run's first move is to dissolve it into a well-formed question before rendering any verdict. The answer pass carries the analytical weight; the prune *prioritizes* (prune-as-prioritization) but does not supply analytical content.
+- **Prerequisites:** None for the run itself.
+- **Opens:** Same as P7, plus concrete-example follow-on (highest leverage - the reframed verdict needs to be checked against a real case before it's trusted as guidance); species-decomposition follow-on if the seed's terms aggregate over importantly-different practices.
+- **Demonstrated by:** [006-code-review-vs-pair-programming](../runs/006-code-review-vs-pair-programming.md).
+- **Notes:** Web-search leans more substantively here than in P7 (operator doesn't have ground truth from experience, so external evidence becomes essential). Watch for **fake-P7**: naming "preconditions" that don't function as monitorable tripwires - if the proposed preconditions are really just unresolved sub-questions or stable team properties, the run is borrowing P7 vocabulary without P7's mechanism. The honest move is the decidability-reframe; don't dress it up as precondition-monitoring.
+
+### P7 vs. P7': operator familiarity is the determinant
+Same role, same intent, same template - **different operator stance produces different patterns**. P7 (familiar operator) produces precondition-monitoring; P7' (less-familiar operator) produces decidability-reframe. Choose the pattern based on operator stance, *not* on seed phrasing. The role+intent combo provides the opportunity for both; the operator fills it. Pre-flight should name the operator's stance explicitly (familiar / weakly-held / unfamiliar) before predicting output shape.
 
 ---
 
@@ -100,7 +105,7 @@ These are inferred from current engine-notes; treat as hypotheses.
 
 These are *starter* categories for the divergence step. The run is welcome to invent more or skip any.
 
-- **Decision-oriented:** *Test-the-assumption*, *Conditions / boundaries*, *Evidence*, and **Decision-stakes probes** - questions about (a) cost of being wrong in each direction, (b) the threshold for "warranted enough," (c) the comparison set the assumption is being chosen against. Coined in run 005.
+- **Decision-oriented:** *Test-the-assumption*, *Conditions / boundaries*, *Evidence*, and **Decision-stakes probes** - questions about (a) cost of being wrong in each direction, (b) the threshold for "warranted enough," (c) the comparison set the assumption is being chosen against. Established across runs 005 and 006. Consider also prompting for *external/downstream value dimensions* (end-user impact, supply-chain impact of applying the wrong practice) - run 006 noticed these were absent from its value-vector framing; the decision-context tends to be team-facing and the value-vector defaults follow.
 - **Stakeholder-map:** *Stakeholder probes*, *Hopes & fears probes*, *Power probes*. Coined across runs 003-004.
 - **Synthetic / axis-mapping:** *Probe the terms*, *Test-the-assumption*, *Conditions / boundaries*, *Competing claims*.
 - **Evaluative:** *Probe the terms*, *Evidence questions*, *Conditions / boundaries*, *Test-the-assumption*.

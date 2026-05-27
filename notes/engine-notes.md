@@ -27,15 +27,16 @@ Observed candidate intents:
 
 This list isn't fixed and grows with each new intent the operator names. Runs 003 and 004 each added one. Don't lock the picker.
 
-### Initial role still matters [medium]
+### Initial role still matters, but its locus-shifting effect is operator-expertise-mediated [medium]
 Marking the seed as Claim vs. Evidence vs. Assumption vs. **Question** changed the question shape across runs. Tested so far:
 
 - **Claim** (run 001): pulled toward *Follows-from* and *Competing claims*.
 - **Question** (runs 003-004): pulled hard toward *Probe-the-terms* and *Test-the-assumption*; the loop wanted to interrogate the seed before answering it.
-- **Assumption** (run 005): modest effect on the *shape* of divergence (Probe-the-terms swelled mildly; a new *Decision-stakes* category appeared). **Larger effect on the locus of analytical work** - see "Prune-as-analytical-center" below.
+- **Assumption, experienced operator** (run 005): modest effect on the *shape* of divergence; **large effect on the locus of analytical work** - the prune carried it (see "Prune-as-analytical-center" below).
+- **Assumption, less-familiar operator** (run 006): same role, same intent, **completely different locus**. The prune *filtered* and *prioritized* but did not supply analytical content; the answer pass had to carry the work and produced a *decidability-reframe + verdict-with-conditions* shape rather than 005's precondition-monitoring shape.
 - **Evidence**: still untested.
 
-Engine-notes' earlier open question is partly answered: role matters, but **for Assumption-role runs with an experienced operator, the role's biggest effect is on where the work happens (the prune), not on which question categories swell**. Whether that holds for Assumption-role runs with a *less-familiar* operator is the next thing to test.
+**Resolution of the prior open question:** role=Assumption's locus-shifting is *operator-expertise-mediated*. Same role with familiar vs. unfamiliar operator produces different loci and different output shapes. The role provides the *opportunity* for prune-as-analytical-center; only an experienced operator *fills* it.
 
 ### Definitional vs. empirical vs. normative claims behave differently [high]
 Run 001 (definitional) leaned on *follows-from* and *competing claims*. Run 002 (empirical) leaned on *conditions / boundaries* and *evidence questions*. Runs 003-004 (normative / design "how might we") leaned on *Probe the terms* and *Test-the-assumption*, and motivated new categories (*Stakeholder probes*, *Hopes & fears probes*, *Power probes*).
@@ -71,19 +72,22 @@ Pruning afterward feels wasteful and may not be enough - low-quality questions s
 ### Operator prune surfaces dependency structure [medium]
 Run 003 produced prune notes like "(7) scales with (1)" and "(11) scales with (1), (7), (10)" - a dependency graph emerging from the prune. Run 004 produced a different pattern: questions deferred *to a future round* because they depend on outputs of *this* round (Q20-22 in 004).
 
-Three distinct patterns to keep separate:
+Four distinct patterns to keep separate:
 - **Intra-round dependency** (run 003): questions in the same round that scale with answers to other questions in the same round.
 - **Inter-round dependency** (run 004): questions that can only be productively answered after a different round produces its outputs.
-- **Prune-as-answer-generation** (run 005): the operator dispatches questions inline by answering them with constraints during the prune, rather than scheduling them for the answer pass. See the related observation below.
+- **Prune-as-answer-generation** (run 005): the operator dispatches questions inline by answering them with constraints during the prune, rather than scheduling them for the answer pass. Requires operator expertise on the seed.
+- **Prune-as-prioritization** (run 006): the operator can't supply analytical content (unfamiliar with the seed), but *can* signal which questions to invest attention in *now* vs. *later*. The prune contributes at the meta-level (which questions to answer first) rather than at the content level (what the answers are). Useful for scoping the answer-pass cluster.
 
-The template should prompt for all three. The engine should *ask* for dependency notes rather than hope for them.
+The template should prompt for all four. The engine should *ask* for dependency notes rather than hope for them.
 
-### Prune can be the analytical center of the loop [medium]
-Run 005 (role=Assumption, intent=Decision-oriented, experienced operator) shifted the locus of analytical work from the answer pass to the prune itself. Operator prune notes on (5), (6), (11), (15), (16), (22), (23), (24), (25), and an unnumbered paragraph supplied the substantive constraints; the answer pass synthesized those constraints more than it generated independent content.
+### Prune can be the analytical center of the loop - but only with operator expertise [medium]
+Run 005 (role=Assumption, intent=Decision-oriented, **experienced operator**) shifted the locus of analytical work from the answer pass to the prune itself. Operator prune notes on (5), (6), (11), (15), (16), (22), (23), (24), (25), and an unnumbered paragraph supplied the substantive constraints; the answer pass synthesized those constraints more than it generated independent content.
 
-**Why this matters:** in runs 001-004 the prune was primarily a *filter* on questions and a surface for *dependency notes*. Run 005 showed the prune can also be where the *substantive analytical work* happens - particularly when (a) role=Assumption, which invites the operator to discharge self-checks they already know answers to, and (b) the operator has direct expertise in the domain.
+Run 006 (same role, same intent, **less-familiar operator**) did *not* reproduce this. Operator prune contributed at the meta-level (prune-as-prioritization) but supplied zero inline constraints. The answer pass carried the analytical weight and produced a different output shape (decidability-reframe).
 
-**Open caveat:** would the prune still carry the work when the operator is *less* familiar with the assumption (or holds it less firmly)? An adjacent run on an unfamiliar Assumption seed would test whether prune-as-analytical-center is a *role* effect or an *operator-expertise* effect. Until that's tested, treat this observation as conditional on operator expertise.
+**Resolved:** prune-as-analytical-center is an *operator-expertise effect*, not a role effect. The role provides the opportunity (Assumption invites discharging self-checks); only an operator who *already knows the answers* fills it.
+
+**Why this matters:** in runs 001-004 the prune was primarily a *filter* on questions and a surface for *dependency notes*. Run 005 showed the prune can also be where the *substantive analytical work* happens when conditions are met: role=Assumption + experienced operator. Run 006 shows that *neither* alone is enough.
 
 ### Prune-time questions are themselves findings [medium]
 Run 003's operator question "Can a net-bad output be a solution?" was added during the prune and did real work in the answer pass (A1's "net-good by definition" constraint). Run 004's bad-actor correction worked the same way. These are not the same shape as starred/struck questions; they constrain answers from outside the question set. Worth a dedicated slot in the template.
@@ -115,8 +119,9 @@ Edges that have appeared in answers-talking-to-answers, across runs:
 - *deflates* (this answer reduces the weight of that one)
 - *partially-supports* (this answer gives partial warrant to that one without settling it)
 - *reframes* (this answer changes the *meaning* of a node, not just its truth value)
-- *symmetrizes* [medium] - two answers describe the same move applied to opposite sides of a ledger and jointly recast the problem as two-sided. Run 003 (benefit-side ↔ cost-side consent); run 004 (hopes-mirror-fears across the stakeholder map). Two appearances on different cast shapes; promoted from candidate.
-- *operationalizes* [candidate, watch-flagged] - one answer names *what to monitor* to know whether another answer's criterion has been crossed. Run 005, twice in one cluster: A15 → A28 (preconditions operationalize the "warranted-enough" threshold); A28 → A29 (sub-checks operationalize the comparison set). Two instances in one cluster is suggestive but not strong; flagging for active observation, not passive waiting. The distinguishing feature is *converting a criterion into something monitorable*, which is different in kind from the meaning-change edges above.
+- *symmetrizes* [medium] - two answers describe the same move applied to opposite sides of a ledger and jointly recast the problem as two-sided. Run 003 (benefit-side ↔ cost-side consent); run 004 (hopes-mirror-fears across the stakeholder map). Two appearances on different cast shapes; promoted from candidate. Run 006 had a near-third (wrong-A vs. wrong-B in A25/A26: symmetric structure, asymmetric content) - flagged but not counted as a full appearance.
+- *operationalizes* [medium] - one answer names *what to monitor or fill* to know whether another answer's criterion has been crossed (or to make it actionable). Run 005, twice in one cluster: A15 → A28 (preconditions operationalize the "warranted-enough" threshold); A28 → A29 (sub-checks operationalize the comparison set). Run 006, A27 → A3 (portfolio choices operationalize the value-vector framing). Three appearances across two runs; promoted from candidate. The distinguishing feature is *converting a criterion into something monitorable or actionable*, which is different in kind from the meaning-change edges above.
+- *constrains-the-decidability* [candidate, watch-flagged] - one answer doesn't reframe another; it changes whether another *can be decided at all* without further slot-filling. Run 006, A3 → seed (without filling team/work-mix/objective slots, the seed has no truth value). One instance; flagging for active observation. The distinguishing feature is the criterion is *decidability*, not meaning or weight.
 
 These are **candidate vocabulary, not a fixed schema**. Future runs are welcome to add or rename. Resist locking this down until at least one run produces edges that don't fit any of these.
 
@@ -144,9 +149,11 @@ Run 002 surfaced an applicative intent that wasn't in the original four-way spli
 **Design implication:** the engine should learn to *recognize and offer* these gateway intents at convergence, not just diverge further on the original claim. The gateways are often the bridge between "evaluate this thing" and "do something with it" - which is exactly the seam where inquiry-loop should hand off to other tools rather than try to own the next step.
 
 ### "Verdict" is sometimes the right output, sometimes not [high]
-For an evaluative intent, a verdict-with-confidence is appropriate (run 002). For an interpretive intent, the output is a meaning-map (run 001). For a synthetic intent, an axis map (run 003). For a stakeholder-map intent, a tabular atlas (run 004). For a decision-oriented intent on an Assumption, a **confidence-and-risk assessment with precondition-monitoring tripwires** (run 005). Five runs, five distinct output shapes. Output shape really does follow intent.
+For an evaluative intent, a verdict-with-confidence is appropriate (run 002). For an interpretive intent, the output is a meaning-map (run 001). For a synthetic intent, an axis map (run 003). For a stakeholder-map intent, a tabular atlas (run 004). For a decision-oriented intent on an Assumption with an *experienced* operator, a **confidence-and-risk assessment with precondition-monitoring tripwires** (run 005). For a decision-oriented intent on an Assumption with a *less-familiar* operator, a **decidability-reframe followed by a verdict-with-conditions** (run 006). Six runs, six distinct output shapes. Output shape really does follow intent - and, in the Decision-oriented + Assumption case, also follows operator stance.
 
-The run-005 shape is particularly worth naming: the *confirm/disconfirm channel is the preconditions*, not the outputs of the assumption's action. Where attribution is impossible (complex systems, no single-factor causation), output-based evaluation corrodes the posture without producing reliable signal; precondition-based monitoring is the honest alternative. This may generalize to other Decision-oriented runs on Assumption seeds.
+The run-005 shape (precondition-monitoring) is worth naming: the *confirm/disconfirm channel is the preconditions*, not the outputs of the assumption's action. Where attribution is impossible (complex systems, no single-factor causation), output-based evaluation corrodes the posture without producing reliable signal; precondition-based monitoring is the honest alternative.
+
+The run-006 shape (decidability-reframe) is also worth naming: when the seed assumes commensurability or a binary that doesn't hold, the honest first move is to *dissolve the seed into a well-formed question* and only then render a verdict. The verdict is on the reframed question, not on the seed as stated. Watch for two failure modes: (a) **fake-P7** - borrowing precondition-monitoring vocabulary without the mechanism (preconditions that don't function as tripwires for *this* assumption); (b) skipping the decidability step and producing a confident-sounding verdict on a malformed question.
 
 ### Output *medium* may also follow intent [candidate]
 Runs 001/002/003 produced prose-dominant outputs. Run 004 wanted tables - the cast × hopes × fears × power structure was genuinely matrix-shaped. One run is too few to be sure, but the lesson is to **let the answer pass pick its medium**, not just its shape.
@@ -172,14 +179,22 @@ Run 004 resolved Q26 ("per-reading map vs parameterized map") with operator inpu
 ### Trust-mediator-class findings deserve extra scrutiny [candidate]
 Run 004 produced a strong, actionable claim (trust-mediators are the lever stakeholder) that sounds wise and is true on average but has specific failure modes (trust-mediators can themselves be entrenched gatekeepers). Findings shaped like *"if you can only do one thing, do X"* are exactly the ones an operator is most likely to ship without challenge. The engine should flag them as **high-confidence-looking, push-back-recommended** rather than as conclusions.
 
+### Watch: Decision-oriented runs may default to internal/team-facing value dimensions [candidate]
+Run 006's A3 value-dimensions table covered defect detection, knowledge transfer, throughput, onboarding, schedule flexibility - all internal/team-facing. End-user impact, supply-chain impact, and downstream consequences of *applying the wrong practice* were absent from the value-vector framing. The operator flagged it: if the same assumption were re-run, looking for user and supply-chain impacts of applying wrong practices would broaden the answer. One instance; flagging because it's plausibly a systematic narrowing in Decision-oriented runs (the operator's decision-context is team-facing, so the value-vector defaults to team-facing too). Worth watching whether Decision-oriented runs in general under-weight external/downstream value dimensions, and whether the engine should prompt for them in pre-flight.
+
+### Watch: "decide one level up" as a recurring engine move [candidate]
+Run 006's A18 pushed the decision upstream (review-vs-pair → tests/CI/types dominate → upstream design dominates that). Similar moves visible in 003 (the framing question contains decisions that have to be made first) and 005 (preconditions are upstream of the action). One named instance; flagging as a possible recurring engine behavior worth promoting if it appears again with the same shape.
+
 ---
 
-## Open questions for runs 006+
+## Open questions for runs 007+
 
 - Does varying the initial role to *Evidence* (still untested) reshape divergence in another distinct way?
-- Does prune-as-analytical-center hold for **Assumption-role runs with an operator who is *less* familiar with the assumption**? If yes, it's a role effect. If no, it's an operator-expertise effect. This is the most consequential untested question right now.
-- Does the quality-gate-at-intake idea work, or does it suppress useful surprising questions? Runs 003 and 005 each tried it implicitly; neither moved the prune ratio decisively.
-- Do the meta-edges generalize beyond the seven current candidates? *Symmetrizes* survived two runs; *operationalizes* has one run with two in-cluster instances and is watch-flagged.
+- ~~Does prune-as-analytical-center hold for Assumption-role runs with a less-familiar operator?~~ **Resolved by run 006: no.** It's an operator-expertise effect. The follow-on question: are there *other* role+intent combos where operator-expertise shifts the locus similarly?
+- Do Decision-oriented runs systematically under-weight external/downstream value dimensions? Run 006's A3 hinted at this; one instance is not enough.
+- Does the quality-gate-at-intake idea work, or does it suppress useful surprising questions? Runs 003, 005, 006 each tried it implicitly; none moved the prune ratio decisively.
+- Do the meta-edges generalize beyond the seven current candidates? *Symmetrizes* and *operationalizes* are now medium; *constrains-the-decidability* is a fresh candidate from 006.
 - Can the engine *detect* the gateway-intent moment in-run, or does it only show up in retrospect?
-- What does "fullness" actually feel like in practice? Five runs in, we've never reached it.
+- What does "fullness" actually feel like in practice? Six runs in, we've never reached it.
 - Is *output medium follows intent* real, or did stakeholder-map happen to be tabular for unrelated reasons?
+- Is "decide one level up" a recurring engine behavior worth naming, or a side effect of the seeds chosen so far?
