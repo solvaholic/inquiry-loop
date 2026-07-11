@@ -12,7 +12,7 @@
 - **Operator stance toward the seed:** familiar | weakly-held | unfamiliar | n/a (familiarity-irrelevant)
 - **Why this seed:** <optional, but useful for later cross-run synthesis>
 
-> **Note on the intent split:** earlier runs (001-006) used a single "Intent" field that mixed two things: what the *engine* does in the run, and what the *operator* will do with the output. Splitting them is a [candidate] hypothesis as of run 007. See `notes/engine-notes.md` "Intent belongs in the seed". If the split feels forced for your seed, collapse them and note that in the run.
+> **Note on the intent split:** earlier runs (001-006) used a single "Intent" field that mixed two things: what the *engine* does in the run, and what the *operator* will do with the output. Splitting them into engine-task intent and downstream purpose is a [candidate] hypothesis as of run 007. The rationale: `notes/engine-notes.md` establishes that "intent belongs in the seed" because without it the same claim diverges generically - but runs 003-006 showed that *which kind* of intent (engine-task vs. downstream use) shapes different parts of the loop (divergence categories vs. convergence shape and off-ramps). If the split feels forced for your seed, collapse them and note that in the run.
 
 ### Engine-task intent candidates (pick one or name a new one)
 What kind of work should the engine do during the run?
