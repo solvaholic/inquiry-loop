@@ -19,11 +19,11 @@ If you're new here, start with [`runs/001-truth-edges-of-attention.md`](runs/001
 
 ## How a run works
 
-1. **Seed.** Statement + initial role (Claim / Evidence / Assumption / Question) + intent (what the operator wants from the run).
-2. **Pre-flight.** Engine names what it expects, what it's borrowing from prior runs, and what it's watching for.
-3. **Diverge.** Engine generates questions, tagged by category. Operator prunes - stars, strikes, adds notes.
+1. **Seed.** Statement + initial role (Claim / Evidence / Assumption / Question) + engine-task intent (what should the run *do*?) + downstream purpose (what will the operator *do with the output*?) + operator stance (familiar / weakly-held / unfamiliar). The intent split is a [candidate] hypothesis - collapse it if it feels forced for your seed.
+2. **Pre-flight.** Engine names what it expects, what it's borrowing from prior runs, and what it's watching for. Includes a quality gate: 1-3 concrete criteria that would make the run worth doing.
+3. **Diverge.** Engine generates questions, tagged by category. Operator prunes in passes: strike junk, add inline constraints (if you have expertise), tag dependencies between questions, star 3-5 for the answer cluster, and capture any new questions the prune surfaced.
 4. **Answer pass.** Engine picks a cluster of questions that share an intent and answers them together. The interesting behavior shows up *between* the answers.
-5. **Converge.** Output shape follows intent (verdict, meaning-map, axis-map, stakeholder atlas, precondition-monitoring, decidability-reframe, ...).
+5. **Converge.** Output shape follows intent and operator stance (verdict, meaning-map, axis-map, stakeholder atlas, precondition-monitoring, decidability-reframe, ...).
 6. **Process observations.** What did this run change about how we think the loop should work? Update `notes/engine-notes.md` and `notes/seed-patterns.md`.
 
 The current rule: **resist formalizing until the prose breaks.** Cross-run consumption works by name-reference in pre-flight - no schema, no database, no graph data structure yet.
@@ -41,7 +41,7 @@ Open questions worth poking at next: see the end of [`notes/engine-notes.md`](no
 
 ## Contributing
 
-It's early. If a seed interests you, copy `runs/_template.md` to `runs/NNN-<short-label>.md`, fill in seed and intent, and run it. The runs are the contribution - the notes update from them.
+It's early. If a seed interests you, copy `runs/_template.md` to `runs/NNN-<short-label>.md`, fill in the seed fields (statement, role, engine-task intent, downstream purpose, operator stance), and run it. The runs are the contribution - the notes update from them.
 
 ## License
 
