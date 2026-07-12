@@ -157,16 +157,32 @@ Work through the questions in passes. The passes are *prompts*, not a rigid proc
 
 Cluster of 3-5 questions chosen *because they share an intent*, not because they're spread across categories. List which questions and why this cluster.
 
-**Cluster:** Q?, Q?, Q?
-**Why this cluster:** <one sentence tying back to the seed's intent>
+**Cluster:** Q1, Q6, Q8, Q13, Q18
+**Why this cluster:** All five aim at a single sub-intent - *how trustworthy is this datum, and exactly what does it license the operator to say?* - which is the provenance+reach axis the Evidence role opened. Q1 (what counting rule minted the number) and Q6/Q8 (canonical source + independent reconciliation) establish provenance; Q13 (what the datum licenses) and Q18 (where the cases actually are) establish reach. The pair feed the Applicative purpose directly: a sentence you can defend and a source you can cite.
 
-### A? - <short label>
-...
+> **Web-search discipline (engine-notes: "output is a lead, not a citation"):** the figures below were surfaced by web search and corroborated across CDC + independent trackers, but the operator should re-pull the CDC page before quoting a live number. Treat every specific count here as *last-seen*, not *fixed*.
 
-### A? - <short label>
-...
+### A1 - What counting rule minted "2,231"? (Q1)
+"Confirmed" is the CDC/CSTE surveillance category, and it is an **OR**: a case counts as confirmed if it is *lab-confirmed* (viral isolation, RT-PCR, measles IgM, or a significant IgG rise) **or** if it meets the clinical definition **and** is *epidemiologically linked* to another confirmed case. Clinical-only cases with neither lab nor link are "probable" and are **not** in the 2,231. Two consequences that matter for how the datum behaves as evidence:
 
-(...continue for each answer in the cluster.)
+1. In an outbreak, confirmation shifts toward *epi-link*. Once a lab-confirmed index case anchors a cluster, subsequent clinically-compatible, exposure-linked cases are confirmed by linkage rather than by fresh lab work. So an outbreak-heavy year is, by construction, an **epi-link-heavy** count. The number is not "2,231 independent laboratory positives."
+2. This makes the count *directionally conservative on false positives* (the linkage requirement is strict) but it entangles the confirmation method with the outbreak-association metric - see the interaction with A13.
+
+### A6 - Is there a subscribable canonical source? (Q6) - **serves quality gate #3**
+Yes. The canonical CDC source is **"Measles Cases and Outbreaks"** at `https://www.cdc.gov/measles/data-research/index.html`, refreshed **weekly** (data current as of noon Thursday, posted that week). That cadence is itself part of the provenance: any number you quote should carry a "*as of [Thursday date], provisional*" caveat, because the page revises as investigations close. For a lower-effort subscription, the **JHU International Vaccine Access Center / CSSE U.S. Measles Tracker** (`publichealth.jhu.edu/ivac/resources/us-measles-tracker`) mirrors the national total and adds county-level and MMR-coverage overlays. Recommendation: subscribe to *both* - CDC for the authoritative headline, JHU for granularity and as an independent cross-check (A8).
+
+### A8 - Does 2,231 reconcile with independent trackers? (Q8)
+Yes, within reporting-lag noise. As of early July 2026 the JHU tracker showed ~2,184 (as-of July 2) against CDC's 2,231 (as-of ~July 9) - a gap of a few dozen fully explained by different cutoff dates and the state→national reporting lag, **not** a definitional disagreement. Media/state aggregators (e.g. Mappr) sit in the same band (~2,100 late June). State health-department dashboards run *ahead* of the national count between federal updates. Convergence across independent pipelines raises confidence that 2,231 is a real signal, not an artifact of one office's method. The residual caveat: these trackers are not fully independent - JHU and aggregators ingest CDC/state feeds - so agreement is partial corroboration, not triangulation from disjoint sources.
+
+### A13 - What does the datum actually license? (Q13) - **the Evidence-role question**
+"2,231 confirmed, 93% outbreak-associated" warrants a **specific, bounded** inference: *US measles in 2026 is being driven by clustered transmission in under-vaccinated communities, not by diffuse background spread.* The 93% (2,082/2,231, outbreak = ≥3 linked cases, 32 outbreaks) is the load-bearing part - it says the cases chain together. What the datum does **not** license, and where a conversation will over-reach:
+- **Not** "measles is endemic again" - elimination status turns on *continuous* transmission >12 months, which this count alone can't establish (that was struck Q15, correctly deferred).
+- **Not** "the vaccine is failing" - outbreak-association in low-coverage pockets points the other way (coverage gap, not vaccine failure); national MMR kindergarten coverage at ~92.5%, below the 95% herd threshold, is the mechanism.
+- **Not** anything about **severity** - the count is silent on hospitalizations and deaths (struck-but-noted Q14).
+- **Not** a **trend** on its own - 2026 YTD (~2,231) already rivals 2025's full-year (~2,289), which *suggests* escalation, but one-plus years can't separate step-change from surveillance intensity without the multi-year series.
+
+### A18 - Where are the cases? (Q18)
+Heavily concentrated. Two states - **South Carolina (>600)** and **Utah (>400)** - account for roughly **half** of the national total, across ~42 jurisdictions and 32 outbreaks. This is the geographic face of the 93%: "outbreak-associated" cashes out as "a small number of large clusters in specific under-vaccinated communities," not a broad distributional shift. For the operator's downstream conversation this is the single most useful reframing: the risk story is *local and coverage-driven*, which changes the actionable message from individual-level alarm to community-coverage attention.
 
 ## Interactions between answers
 The thing to watch for: how does each answer *reframe, deflate, support, contextualize, or change the meaning of* the other answers? Free-form. Don't force the language below if a different relationship is the right one.
@@ -183,6 +199,14 @@ Reference vocabulary (candidate or stronger, not exhaustive):
 
 If a new edge type shows up here, name it and add it to `notes/engine-notes.md` after the run.
 
+**A1 → A13: *co-produces* (candidate new edge).** This is the run's sharpest interaction and the clearest evidence for quality gate #1. A1 established that in an outbreak, cases are confirmed *by epidemiologic linkage*. A13's headline metric is "93% outbreak-associated." But being **epi-link-confirmed** and being **outbreak-associated** are, in an outbreak setting, nearly the *same act of classification viewed twice* - a case is linked to a cluster, which both confirms it and marks it outbreak-associated. So the 93% is not fully independent evidence *of* clustered transmission; part of it is the counting method reporting on itself. The transmission really is clustered (A18 corroborates from a disjoint angle - geography), but the *specific figure* is mildly inflated by construction and should be quoted as "the vast majority" rather than defended to the point. This edge isn't *deflates* (A13 still stands) and isn't *reframes* (the meaning is stable); it's that one answer reveals a **shared mechanism** producing another answer's headline number. Proposing **co-produces**: *answer X shows that the measurement pipeline in answer Y partly generates Y's own metric, so the metric is less independent than it appears.* A Claim run has no path to this - it would test whether 93% is *true*, never notice that the confirmation method and the metric share machinery.
+
+**A18 → A13: *makes-central* + partial triangulation.** A18 (two states = half the cases) turns A13's abstract "clustered transmission in under-vaccinated pockets" into a concrete, checkable fact, and does so from a *different* data axis (geography, not linkage). That geographic concentration is the independent corroboration that A1→A13 warned the 93% couldn't fully supply on its own. Net: the inference in A13 survives, but its warrant now rests on A18 (geography) more than on the 93% (linkage), because the 93% is partly self-referential.
+
+**A8 → A6: *operationalizes*.** A8 converts "which source should I trust?" (A6) into a concrete monitorable practice: watch CDC for the headline, cross-check JHU, and treat a >few-dozen divergence as a *definitional-mismatch alarm* rather than an error. This is the run-005-style *operationalizes* edge - turning a choice into a monitoring habit - and it directly builds the struck-but-live Q25 monitoring idea.
+
+**A6 → A13: *contextualizes*.** The weekly-revision cadence (A6) reframes what A13's numbers *are*: provisional readings on a moving series, not final facts. Any warranted sentence (below) has to carry the "as-of, provisional" frame, or it over-claims precision the pipeline doesn't offer.
+
 ## Convergence / verdict
 Match the output shape to the intent:
 - *Evaluative* → verdict with confidence level
@@ -197,14 +221,34 @@ Match the output shape to the intent:
 
 State **confidence** explicitly (low / moderate / high) and what would change it.
 
+### Verdict: this is strong evidence for a narrow claim, weak evidence for a broad one.
+
+**As a measurement, the datum is high-quality:** authoritative pipeline (CDC/CSTE surveillance → NNDSS), a canonical weekly-updated source (A6), and independent-tracker agreement within reporting-lag noise (A8). Confidence in the *number*: **high** (with the standing "provisional, as-of-Thursday" caveat).
+
+**As support for an inference, the reach is bounded and the 93% is slightly softer than it looks:**
+- **Warranted (high confidence):** 2026 US measles is driven by clustered transmission in under-vaccinated communities, concentrated heavily in a few states (SC, Utah ≈ half). The community-coverage gap (~92.5% MMR, below the 95% threshold) is the mechanism.
+- **Partly self-referential (moderate confidence):** the precise "93%" figure is co-produced by the epi-link confirmation method (A1→A13); quote it as "the overwhelming majority," not as a hard independent statistic. Geography (A18) carries the clustered-transmission inference more reliably than the linkage percentage does.
+- **Not warranted by this datum alone:** endemicity/loss-of-elimination, vaccine failure, or any severity claim.
+
+**What would change the verdict:** a large single outbreak dominating the linked-case count (would further soften the 93%); a divergence >a few dozen between CDC and JHU that survives the reporting lag (would signal a definitional shift); or a multi-year series showing 2026 is a plateau rather than an escalation.
+
+### Shippable, fully-warranted sentence (answers the struck-but-live Q26)
+> "As of early July 2026, CDC counts about 2,231 confirmed measles cases for the year - already near all of 2025 - and the overwhelming majority are tied to outbreaks in a handful of under-vaccinated communities, with South Carolina and Utah alone making up roughly half. It's a community-vaccination-coverage story, not a sign the vaccine is failing. (Figures are provisional; CDC updates weekly.)"
+
+That sentence carries the number, the reach limit, the mechanism, and the caveat - and nothing the datum doesn't support.
+
 ## Open questions / off-ramps
-- Questions worth pursuing in a future run.
-- *Gateway intents* the operator noticed - intents that this run made visible but didn't pursue.
+- **Q11/Q12 (deferred):** the denominator/baseline comparison and the fragility test (does one outbreak dominate the 93%?). Q12 is the natural Round 2 - A1→A13 flagged that a single dominant cluster would further soften the percentage. Worth a short answer-pass if the operator will lean on the 93% in a contested conversation.
+- **Q14/severity (struck but live):** the count is silent on hospitalizations/deaths. If the downstream conversation is about *risk to individuals*, that gap needs a second datum (severity/complication rates) the seed doesn't provide. Gateway to a **Conditional/empirical** run.
+- **Q17 (deferred):** "in a true elimination setting, most cases *should* be import/outbreak-linked" - is 93% alarming or just the expected texture? A genuinely good reframing question left unpursued; gateway to an **Interpretive** run on what "outbreak-associated" *means* against an elimination baseline.
+- **Gateway intents noticed:** *Decision-oriented* (what should I actually advocate?), *Adversarial* (build the case that 2,231/93% is being misused in either direction), *Synthetic* (map the full measles-risk landscape). The Applicative purpose was met without needing them.
 
 ## Process observations vs. prior runs
-- What was different about how the loop behaved this time?
-- Anything that should update `notes/engine-notes.md`?
-- Anything that contradicts a prior belief? Flag explicitly; resolving contradictions is more valuable than confirming patterns.
+- **Quality gate #1 met - Evidence *does* diverge differently than Claim.** The whole starred cluster lives in the Evidence-frame categories (Provenance: Q6, Q8; Reach: Q13) plus the reframed Q1 ("what counting rule minted this?" not "is it true?"). A Claim run (P2) would have starred confounders and effect-size questions. The decisive artifact is the **A1→A13 *co-produces* interaction**, which is only reachable when the datum's *measurement pipeline* is a first-class object of inquiry - which is exactly what the Evidence role makes it. **Recommend promoting engine-notes' "Evidence: still untested" to a [medium] finding.**
+- **New candidate meta-edge: *co-produces*** (A1→A13). Distinct from *deflates* (the answer survives), *reframes* (meaning is stable), and *constrains-the-decidability* (decidability is fine). The criterion is *metric independence*: one answer shows another answer's headline metric is partly generated by its own measurement method. Add to `engine-notes.md` as [candidate], watch-flagged, on the next run that evaluates a datum.
+- **Two Evidence-role runs now exist.** Run 009 (fluoridated water, Evidence + Conditional/empirical, Adversarial) landed on main in parallel. Not consumed here - different intent - but it is the natural comparison for "does the Evidence role behave consistently across intents?" A future note should reconcile whether 009's divergence also pulled toward provenance/quality/reach, or whether the Evaluative intent (not the Evidence role) is what produced the three invented categories. **This run cannot separate role-effect from intent-effect on its own; 008+009 together might.**
+- **Familiar operator, but prune did *not* carry analytical weight (unlike run 005).** The operator's prune was strike-and-star only, with an explicit note that dependencies were "soft, already called out" and no inline constraints. This is *prune-as-prioritization* (run 006's pattern), even though the operator is familiar with the domain. **This mildly complicates the "prune-as-analytical-center is operator-expertise-mediated" belief:** expertise is necessary but not sufficient; the *intent* has to invite discharging self-checks (Decision-oriented/Assumption does; Evaluative/Evidence apparently doesn't). Worth a line in engine-notes: prune-as-analytical-center needs expertise **and** an intent that turns self-checks into constraints.
+- **Web-search behaved exactly as the [high] belief predicts:** it corroborated the datum and surfaced the canonical source and reconciliation quickly, but every specific number needs a re-pull before quoting. The provenance cluster (Q5-Q8) was where search earned its keep - consistent with P2's note that provenance is load-bearing for empirical seeds.
 
 ## What I'd do next
-- Concrete next step or two. Stop when one is enough.
+- **Round 2, one cluster: Q11 + Q12** (baseline comparison + is-the-93%-fragile). It directly hardens or softens the one number the operator will lean on, and A1→A13 already teed it up. Stop there unless the conversation turns adversarial.
