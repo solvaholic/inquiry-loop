@@ -86,44 +86,44 @@ Operator: cross out junk (`~~strikethrough~~` or ❌), star (★) what's worth p
 Numbering runs 1-26 in a single sequence (run 002 style) so the prune can reference by number.
 
 ### Probe the terms (what must be true for this datum to even parse?)
-1. "Confirmed" - by what case definition? The CDC/CSTE classification counts a case as confirmed if lab-confirmed *or* epi-linked to a lab-confirmed case. Does the 2,231 fold in epi-linked confirmations, or lab-only? `[Evidence-frame: a Claim run asks "are there really 2,231?"; here the question is "what counting rule minted this number?" - the datum's meaning is downstream of the classification pipeline.]`
+* 1. "Confirmed" - by what case definition? The CDC/CSTE classification counts a case as confirmed if lab-confirmed *or* epi-linked to a lab-confirmed case. Does the 2,231 fold in epi-linked confirmations, or lab-only? `[Evidence-frame: a Claim run asks "are there really 2,231?"; here the question is "what counting rule minted this number?" - the datum's meaning is downstream of the classification pipeline.]`
 2. "Cases in 2026" - indexed by symptom-onset date, report date, or MMWR week? And is 2,231 a full-year figure or year-to-date as of the run date (2026-07-11, i.e. mid-year)? A YTD count and an annual count are different pieces of evidence wearing the same sentence.
-3. "93% outbreak-associated" - CDC defines an outbreak as ≥3 epidemiologically-linked cases. Is the 93% taken over all 2,231, or over some sub-denominator (e.g. confirmed-only, or cases with complete investigation)? The denominator is load-bearing.
-4. "CDC reported" - reported *where*? A weekly surveillance webpage, an MMWR article, a press statement, an interactive dashboard? The venue sets the evidence's authority, its revisability, and whether it is even citable.
+❌ 3. "93% outbreak-associated" - CDC defines an outbreak as ≥3 epidemiologically-linked cases. Is the 93% taken over all 2,231, or over some sub-denominator (e.g. confirmed-only, or cases with complete investigation)? The denominator is load-bearing.
+❌ 4. "CDC reported" - reported *where*? A weekly surveillance webpage, an MMWR article, a press statement, an interactive dashboard? The venue sets the evidence's authority, its revisability, and whether it is even citable.
 
 ### Provenance (NEW) - where did this evidence come from, and can the operator trace and subscribe to the pipeline?
-5. What surveillance chain produced this? (Clinician/lab → state & local health department → NNDSS → CDC national count.) Every hop can drop, add, or reclassify cases; knowing the chain tells you where the number is soft.
-6. Is there a canonical, regularly-updated CDC source the operator can *subscribe to* for future updates - the "Measles Cases and Outbreaks" page, MMWR, an email/RSS alert? `[Directly serves quality gate #3: leave the run with a subscribable source, not just a snapshot.]`
-7. How often is the count updated and revised, and where are revisions logged? A number you'll quote in conversation needs a "last updated on ___" and a "provisional, subject to revision" caveat attached.
-8. Does 2,231 reconcile with independent trackers (individual state dashboards, WHO/PAHO regional counts, academic/newsroom aggregators)? Agreement raises confidence; divergence usually exposes a definitional mismatch rather than an error.
+❌ 5. What surveillance chain produced this? (Clinician/lab → state & local health department → NNDSS → CDC national count.) Every hop can drop, add, or reclassify cases; knowing the chain tells you where the number is soft.
+* 6. Is there a canonical, regularly-updated CDC source the operator can *subscribe to* for future updates - the "Measles Cases and Outbreaks" page, MMWR, an email/RSS alert? `[Directly serves quality gate #3: leave the run with a subscribable source, not just a snapshot.]`
+❌ 7. How often is the count updated and revised, and where are revisions logged? A number you'll quote in conversation needs a "last updated on ___" and a "provisional, subject to revision" caveat attached.
+* 8. Does 2,231 reconcile with independent trackers (individual state dashboards, WHO/PAHO regional counts, academic/newsroom aggregators)? Agreement raises confidence; divergence usually exposes a definitional mismatch rather than an error.
 
 ### Quality of the measurement (NEW) - how good is the datum *as a measurement*?
-9. Completeness / under-ascertainment: how many true infections never become confirmed cases? Measles is aggressively reportable, but mild, atypical, or within-cluster secondary cases in under-vaccinated communities can be missed. `[Evidence-frame: a Claim run asks "is the number too high?"; this asks "is the number systematically too low, and by a knowable amount?"]`
-10. Confirmation-method mix (PCR vs. serology vs. epi-link only): in a low-prevalence setting serology carries a higher false-positive rate, so the method mix bounds how much weight the count can bear.
+❌ 9. Completeness / under-ascertainment: how many true infections never become confirmed cases? Measles is aggressively reportable, but mild, atypical, or within-cluster secondary cases in under-vaccinated communities can be missed. `[Evidence-frame: a Claim run asks "is the number too high?"; this asks "is the number systematically too low, and by a knowable amount?"]`
+❌ 10. Confirmation-method mix (PCR vs. serology vs. epi-link only): in a low-prevalence setting serology carries a higher false-positive rate, so the method mix bounds how much weight the count can bear.
 11. Denominator and baseline: 2,231 against what population, over what window, and versus which reference points (post-2000 elimination-era baselines, the 2019 spike, the 2025 surge)? A bare count is weak evidence for any *comparative* statement.
 12. Is the 93% robust or fragile - does it hinge on one large outbreak? If a single cluster supplies most linked cases, "93% outbreak-associated" is really "one dominant outbreak + background," which reads very differently in conversation.
 
 ### Reach / warrant (NEW) - what does this evidence support, and how far?
-13. What claim does this datum actually license? "93% outbreak-associated" warrants "spread is driven by clustered transmission in under-vaccinated pockets," not "measles is endemic again" or "the vaccine is failing." `[Evidence-frame: THE Evidence-role question. A Claim run tests whether the seed is true; the Evidence run asks which inferences the datum underwrites and where over-reach starts.]`
+* 13. What claim does this datum actually license? "93% outbreak-associated" warrants "spread is driven by clustered transmission in under-vaccinated pockets," not "measles is endemic again" or "the vaccine is failing." `[Evidence-frame: THE Evidence-role question. A Claim run tests whether the seed is true; the Evidence run asks which inferences the datum underwrites and where over-reach starts.]`
 14. What does it explicitly *not* support? The count alone is silent on severity (hospitalizations, deaths), on the vaccination status of cases, and on elimination status. Naming the reach limits is the guard against downstream misuse.
-15. Does "93% outbreak-associated" bear on US measles *elimination* status? Elimination = no continuous transmission >12 months; a high outbreak-associated fraction is relevant evidence but not by itself decisive. Where exactly does this datum sit in that argument?
-16. How far does a single year generalize - spike or trend? One year's count can't separate a step-change from noise without the multi-year series behind it; the datum's reach in time is short.
+❌ 15. Does "93% outbreak-associated" bear on US measles *elimination* status? Elimination = no continuous transmission >12 months; a high outbreak-associated fraction is relevant evidence but not by itself decisive. Where exactly does this datum sit in that argument?
+❌ 16. How far does a single year generalize - spike or trend? One year's count can't separate a step-change from noise without the multi-year series behind it; the datum's reach in time is short.
 
 ### Conditions / boundaries (when does this datum mean something alarming, and when is it just what elimination-era measles looks like?)
 17. In a true elimination setting, nearly all cases *should* be import-linked / outbreak-associated. So is 93% a red flag, or roughly the expected texture of measles in an elimination-era country? The interpretation flips on this.
-18. Which populations and geographies drive the 2,231 - a few under-vaccinated communities, or a broad distributional shift? The answer changes what the evidence implies for the operator's specific conversation.
+* 18. Which populations and geographies drive the 2,231 - a few under-vaccinated communities, or a broad distributional shift? The answer changes what the evidence implies for the operator's specific conversation.
 
 ### Competing / nuanced claims
 19. Rival read: part of the year-over-year rise reflects intensified surveillance and reporting during an active outbreak year, not only more true transmission. Ascertainment can inflate cross-year comparisons.
-20. Rival read: "outbreak-associated" may be partly an artifact of case-linkage *practice* - investigators link aggressively during active outbreaks - so 93% could overstate genuine chained transmission relative to sporadic importation.
+❌ 20. Rival read: "outbreak-associated" may be partly an artifact of case-linkage *practice* - investigators link aggressively during active outbreaks - so 93% could overstate genuine chained transmission relative to sporadic importation.
 
 ### Test-the-assumption / self-checks
 21. Assumes CDC's 2,231 is *the* authoritative count. Provenance Q5-Q8 test this. `[dependency: Q21 waits on the Provenance cluster.]`
 22. Assumes "confirmed" and "outbreak-associated" mean what the operator assumes. Probe-the-terms Q1, Q3 test this. `[dependency: Q22 waits on Q1, Q3.]`
-23. Where did the *operator* encounter this exact framing (the "2,231 / 93%" pairing)? A CDC page read directly, a news summary, a social post? Provenance of the operator's own exposure changes how much to trust the phrasing before repeating it. `[cf. run 002 Q22 - but reframed: not "where did the claim come from?" but "where did *my copy* of the datum come from, and did a hop distort it?"]`
+❌ 23. Where did the *operator* encounter this exact framing (the "2,231 / 93%" pairing)? A CDC page read directly, a news summary, a social post? Provenance of the operator's own exposure changes how much to trust the phrasing before repeating it. `[cf. run 002 Q22 - but reframed: not "where did the claim come from?" but "where did *my copy* of the datum come from, and did a hop distort it?"]`
 
 ### Generative (what does this datum let the operator do?)
-24. Can this anchor a "community MMR coverage is the lever" conversation? If the bulk is outbreak-associated in under-vaccinated clusters, the actionable message is coverage in those pockets, not individual-level alarm.
+❌ 24. Can this anchor a "community MMR coverage is the lever" conversation? If the bulk is outbreak-associated in under-vaccinated clusters, the actionable message is coverage in those pockets, not individual-level alarm.
 25. Does it set up a lightweight monitoring habit - subscribe to the CDC page (Q6) and watch two leading indicators over time: the case-count trajectory and the outbreak-associated fraction?
 26. What's the single sentence the operator could say in conversation that is *fully warranted by this datum and nothing more*? (Forces the reach limits from Q13-Q14 into a shippable form.)
 
@@ -150,7 +150,8 @@ Work through the questions in passes. The passes are *prompts*, not a rigid proc
 
 ### Prune
 
-- ...
+- Pass 1 - I tried to ❌ questions I'm unlikely or unable to use the answers to
+- Pass 3 - The dependencies I see are soft, and already called out
 
 ## Answer pass - Round 1
 
