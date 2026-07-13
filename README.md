@@ -30,12 +30,13 @@ The current rule: **resist formalizing until the prose breaks.** Cross-run consu
 
 ## Status
 
-Six runs in, the loop has demonstrated:
+Nine runs in, the loop has demonstrated:
 
-- Six distinct output shapes, one per intent type observed so far.
-- Meta-edges between answers ([medium]: *symmetrizes*, *operationalizes*; [candidate]: *constrains-the-decidability*).
-- Four distinct prune patterns, including prune-as-analytical-center (which turns out to be operator-expertise-mediated, not role-mediated - see run 006).
-- That the same role+intent can produce mechanically different patterns depending on whether the operator already holds the assumption.
+- Eight distinct output shapes across nine runs, one per intent (run 007 reused run 003's axis-map). Output shape follows intent - and, for Decision-oriented seeds, also operator stance.
+- That the initial role reshapes divergence: the Evidence role (runs 008-009) opens a *provenance / quality / reach* lens a Claim run lacks, and the engine-task decides where that lens lands (a prerequisite under Conditional/empirical, the destination under Evaluative).
+- A growing meta-edge vocabulary between answers ([medium]: *symmetrizes*, *operationalizes*, *constrains-the-decidability*; [candidate]: *aliases*, *dissolves*, *co-produces*, plus a proposed decidability-edge family).
+- Five distinct prune patterns, including prune-as-analytical-center - which turns out to need *both* operator expertise *and* an intent that invites discharging self-checks (runs 005, 006, 008).
+- That the same role+intent can produce mechanically different patterns depending on the operator's stance toward the seed.
 
 Open questions worth poking at next: see the end of [`notes/engine-notes.md`](notes/engine-notes.md).
 
