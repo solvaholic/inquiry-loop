@@ -252,3 +252,14 @@ That sentence carries the number, the reach limit, the mechanism, and the caveat
 
 ## What I'd do next
 - **Round 2, one cluster: Q11 + Q12** (baseline comparison + is-the-93%-fragile). It directly hardens or softens the one number the operator will lean on, and A1→A13 already teed it up. Stop there unless the conversation turns adversarial.
+
+### Updates made in notes (done post-run)
+Applied to `engine-notes.md` and `seed-patterns.md` in the same branch, and reconciled with run 009 (the parallel Evidence-role run, now merged):
+- `engine-notes.md`: (1) role section - added the run 008 Evidence+Evaluative bullet and a reconciled **"Evidence role across runs 008 + 009 [medium]"** block (role opens the provenance/quality/reach lens; engine-task decides whether it's prerequisite or destination); (2) category list - recorded the *Provenance / Quality-of-measurement / Reach-warrant* triad with its 002→007→008→009 convergence lineage; (3) new candidate meta-edge ***co-produces*** (A1→A13, criterion = metric independence, Evidence-role-specific); (4) refined **prune-as-analytical-center** - needs expertise AND an intent that turns self-checks into constraints (008 = familiar operator but Evaluative → prune-as-prioritization); (5) resolved the two Evidence open questions and updated the meta-edge / prune-as-analytical-center follow-ons.
+- `seed-patterns.md`: added **P10** (specific datum, role=Evidence, engine-task=Evaluative, downstream=Applicative, familiar operator) and cross-linked it with P9 as the Evidence-role sibling.
+- Also implemented run 007's never-applied notes updates (see below).
+
+### Run 007 notes updates (were never applied; implemented now in this branch)
+Run 007's process-observations recommended notes changes that were never committed. Applied here for hygiene:
+- `engine-notes.md`: added categories *Implied-question surfacing* and the *Provenance* triad (007's contribution folded into the lineage note); added the fifth prune shape **prune-as-question-injection-into-interactions** (Q35); promoted **"decide one level up"** [candidate] → [medium] (007 A28 is the third named sighting; 009's *dissolves* a fourth).
+- `seed-patterns.md`: added **P3.1** (comparative-superlative claim, role=Claim, intent=Synthetic - use implied-question surfacing as the first divergence move).
