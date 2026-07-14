@@ -14,6 +14,7 @@ What's here:
 - **[`runs/_template.md`](runs/_template.md)** - skeleton for new runs. Intents and categories are suggestions; runs are welcome to invent new ones.
 - **[`notes/engine-notes.md`](notes/engine-notes.md)** - what we believe so far about how the loop should behave, sourced from the runs. Each belief is tagged [high] / [medium] / [candidate] by how much evidence supports it.
 - **[`notes/seed-patterns.md`](notes/seed-patterns.md)** - operational suggestions for operators: which seed + intent combinations have worked, what they produce, and what they tend to open.
+- **[`notes/jepa-architecture-lens.md`](notes/jepa-architecture-lens.md)** - a design-lens note reading the loop through LeCun's autonomous-intelligence architecture (with the JEPA-proper world-model core called out). An analogy to think with, not a run-sourced belief.
 
 If you're new here, start with [`runs/001-truth-edges-of-attention.md`](runs/001-truth-edges-of-attention.md) for a quick read, then skim [`notes/engine-notes.md`](notes/engine-notes.md) for the headline beliefs.
 
